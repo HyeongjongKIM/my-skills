@@ -1,7 +1,8 @@
 # Evaluation
 
-1. Define the question, comparison variants, evaluated surface, decision criteria, and relevant negative cases before grading. Identify which observations the available tools and permissions can establish.
-2. Apply the verification method to collect comparable evidence. Inspect artifacts or tool outcomes where feasible. Use investigation if the origin of a result matters and is unclear.
-3. Compare evidence to the criteria and identify confounders, missing telemetry, and unevaluated cases. Separate documented support, expected behavior, and execution results.
+1. Define the evaluated artifact, versions or variants, question, and observable decision criteria before looking at outcomes. For agent comparisons, keep criteria and variant labels out of the task prompt. Choose realistic inputs and a negative control that catches a superficial pass.
+2. Apply [Verification](../references/verification.md) to pin the evidence surface and conditions. Compare using the same task, snapshot, fixtures, permissions, and capability wherever possible. For a workflow comparison, match model and tools unless they are under study. Use fresh isolated sessions when authorized and prevent effects from one run contaminating the next.
+3. Inspect actual artifacts and allowed traces. Score each criterion against the same scale before synthesizing. Use neutral variant labels with a reviewer when feasible. Record inconclusive observations, failed runs, case counts, and confounders. Use [Investigation](../references/investigation.md) when a result needs causal explanation and [Performance measurement](../references/performance.md) for performance claims.
+4. Compare quality and costs using evidence. For agent work, check the proposed design or diff, observable outcomes, unsupported claims, unrequested implementation, interventions, and unnecessary procedures. Report usage only for comparable telemetry. Repeat close or unstable results where the decision warrants it.
 
-Deliver the bounded verdict and evidence gaps. Treat remediation as a separate deliverable when authorized.
+Deliver a verdict within the tested conditions, gaps that could change it, and evidence that lets another reviewer check the conclusion. Treat remediation as separate work when authorized.

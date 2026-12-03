@@ -1,8 +1,8 @@
 # Project development
 
-1. Establish original requirements, affected users, constraints, exclusions, and observable acceptance. Inspect the current system and dependencies. Resolve uncertain behavior and design choices using the triggered methods.
-2. Map scope to existing tracking or a short checklist. Use the planning method when work requires dependency sequencing or a plan that persists across sessions. Review coverage, feasible checks, and eligible work before dependent implementation. For a plan or proposal only, finish with the reviewed artifact.
-3. Implement eligible work in bounded units. Record each unit's evidence in the existing tracker or plan. Recheck dependencies and affected acceptance as evidence changes.
-4. Review the integrated outcome and apply final acceptance across the original requirements, including relevant failure and regression paths.
+1. Trace requirements from user entry points to system boundaries. Identify which requirements change core data, public contracts, or deployment compatibility. Gather evidence with [Investigation](../references/investigation.md) when current behavior is uncertain. Apply [Design](../references/design.md) for material design choices. Use the [Prototype playbook](prototype.md) for a small probe that can settle a high-impact unknown before ordering dependent work.
+2. Apply [Planning](../references/planning.md) when work has dependencies or persistent tracking. Locate prerequisite decisions, shared contracts, baseline fixtures, and independently checkable slices. Review requirement coverage, feasibility, dependencies, and failure recovery. If planning is the requested deliverable, finish with those reviewed decisions and intended checks.
+3. For authorized implementation, perform eligible slices in dependency order. Check each slice before starting work that relies on it. For a migration, check existing data, coexistence, interrupted execution, and recovery before removing a compatibility path. Reconcile checkpoint and evidence on resume.
+4. Apply [Review](../references/review.md) and [Verification](../references/verification.md) as triggered by the integrated change. Confirm the full path across real consumers and the original acceptance criteria. Check cutover and rollback readiness where either is part of scope.
 
-Deliver the reviewed plan or the requested implementation and its evidence. Name prerequisites, decisions, and unresolved outcomes that affect completion.
+Deliver the reviewed plan or implementation evidence, with consequential decisions, prerequisite failures, and open checks visible.

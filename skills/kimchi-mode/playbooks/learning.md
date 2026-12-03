@@ -1,6 +1,7 @@
 # Learning
 
-1. Establish the recurring failure and its cost from concrete examples. Apply the learning method to find the mechanism and the safeguard that addresses it.
-2. Present the scoped change and how it could be checked. If implementation is authorized, apply it at the narrowest effective owner and check representative failure and valid cases.
+1. Gather relevant examples and apply [Learning](../references/learning.md). Trace where the repeated mistake entered the workflow and why the existing safeguard let it through.
+2. Compare a smaller surface, stronger representation, or safe default with a targeted check or a judgment rule. Choose the narrowest owner that can realistically prevent recurrence and identify valid exceptions.
+3. If implementation is authorized, exercise a realistic failure and a valid neighboring case. Use [Verification](../references/verification.md) when prevention depends on multiple checks or a runtime boundary. Keep proposed evidence distinct from executed evidence.
 
-Deliver the recommendation or evidence for the implemented safeguard. Identify decisions awaiting approval and verification still open.
+Deliver a prevention decision or verified safeguard, its effective scope, and remaining authority or evidence gaps.

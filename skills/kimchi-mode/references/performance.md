@@ -1,0 +1,13 @@
+# Performance measurement
+
+Use this method before choosing a performance change or reporting a measured improvement.
+
+1. Write the decision the measurement supports. Define the user-visible workload, unit, success threshold, and guardrails such as correctness, error rate, peak memory, or tail latency. Check what the harness times and counts. Confirm the workload reproduces the issue and that realistic smaller or easier cases separate when expected.
+2. Match baseline and candidate builds, configuration, data, concurrency, warmup, cache state, and success criteria. Record machine and load conditions that might change the decision. Use comparable production settings for both sides. Alternate samples when drift could favor one side and report runs and spread alongside the chosen statistic. A rough estimate can use fewer samples if its limits are explicit. A close decision requires data sufficient to distinguish the effect from noise.
+3. Confirm the work ran inside the measured window. Await completion, consume lazy results, confirm the expected reads or writes, count successful units and errors, and check output correctness. A faster rejection, no-op, or different amount of completed work invalidates a speedup claim.
+4. Profile separately from timed runs when instrumentation adds overhead. Determine whether the limiting resource is the target, dependency, or load generator. Check the size of the hot path relative to the whole and whether the result fits resource limits. Relate microbenchmarks to the path the user waits for.
+5. Test improvements in order of simplicity. Remove work with unused results, avoid redundant work, reduce data or frequency, move noncritical work off the critical path, then consider bounded concurrency or cheaper execution. Check freshness, ordering, contention, resource use, and failure effects introduced by the choice. Stop when a simpler intervention meets the target.
+
+For a sustained improvement task, establish a sensitive repeatable harness, verify the baseline and guardrails, then keep the comparison method fixed. Test one grounded hypothesis at a time. Retain changes only when the gain clears variability and guardrails hold. If the method changes, remeasure both sides. At a plateau, revisit the measured limiter and choose a different mechanism or report why remaining options do not justify their cost. Use an existing checkpoint for the hypothesis, result, and keep-or-discard decision when the work spans sessions.
+
+Report before and after on the same metric, samples and variability, workload, guardrail results, and limiter evidence. Give an inconclusive verdict when changed conditions, unverified work, or noise prevent the comparison.

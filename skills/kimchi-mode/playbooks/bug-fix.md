@@ -1,7 +1,8 @@
 # Bug fix
 
-1. Establish the symptom, expected behavior, affected conditions, and existing failure evidence. Use the investigation method for an unclear cause and capture a failing reproduction before changing behavior when feasible.
-2. Correct the demonstrated mechanism at the smallest suitable boundary. If evidence supports only containment, bound its effects and preserve the open diagnosis. Assess design before changing material interfaces or representations.
-3. Rerun the reproduction and check neighboring cases that share state or dependencies. Recheck findings from any triggered review.
+1. Record what the caller expected, what happened, and the smallest failing input and environment. Prefer to reproduce through the affected entry point before changing code. Use an existing behavioral check or add a focused regression case when it catches a meaningful gap. Establish that it fails for the reported reason. When the original surface is impractical, identify what the closest executable check actually exercises.
+2. Open [Investigation](../references/investigation.md) if the cause is unclear, inconsistent, or repeatedly escapes fixes. Locate the first incorrect transition, write, or interpretation. If the failing state is allowed, handle it where the contract requires. If it violates the contract, fix its producer. Report a workaround as containment with an open cause when the evidence ends there.
+3. Correct the demonstrated mechanism. Open [Design](../references/design.md) if the fix changes a material representation or ownership. Inspect sibling producers for the same mechanism and keep unrelated cleanup outside the fix. Use [Review](../references/review.md) if the repair materially changes risk.
+4. Rerun the original case under comparable conditions. Check a valid neighboring case, and retry or interruption paths if shared state caused the bug. Use [Verification](../references/verification.md) for multiple checks or substantial runtime uncertainty. Confirm the original failure predicate flipped and report any unobserved surface.
 
-Report the cause and confidence, corrected behavior, and regression evidence. Reassess rigor if reproduction is inconsistent or the repair crosses a consequential data or trust boundary.
+Deliver the supported cause, correction, and failing-before and passing-after evidence where feasible. If the starting failure could not be observed, state the gap and the result of the closest check.
