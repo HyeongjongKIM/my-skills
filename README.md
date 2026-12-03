@@ -111,8 +111,6 @@ Requirements map to bounded tasks or a small checklist, with observable acceptan
 
 The [scenario review](docs/workflow-scenarios.md) records normal, failure, interruption and resume walkthroughs. It is document review, not a claim of executed agent or application tests.
 
-The design selectively draws on [pstack](https://github.com/cursor/plugins/tree/main/pstack) for verifiable work units and structural learning, and the [BigGo discussion summary](https://finance.biggo.com/podcast/5a6129233f489c0e) for investing in architecture and verification before prose. The sequential playbooks apply those ideas to Markdown procedures and gates. External pages are optional background reading.
-
 ## When to keep a skill installed
 
 `configure-project-tooling` is used for initial setup and deliberate tooling changes, such as updating lint rules or framework integrations. It is not required for routine implementation after setup. Keep it in this source collection for reuse across projects; the configured target runs with its own dependencies, scripts and configuration files.
