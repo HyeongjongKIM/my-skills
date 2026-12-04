@@ -1,0 +1,24 @@
+# Git staging and recovery
+
+Read before writing the index or making a checkpoint commit. Use from the authorized repository with the project's Git and permissions. Commands below are operations in that repository. Substitute exact, shell-quoted filenames relative to the Git root for `<paths>` and a properly quoted commit message for `<message>`.
+
+## Inspect and preserve the baseline
+
+- Use `git rev-parse --show-toplevel`, `git status --short --branch --untracked-files=all`, `git diff`, and `git diff --cached` as applicable to establish the target, working-tree changes, and staged changes. Check the current branch and HEAD before each checkpoint against the expected state. An initial commit can use the current named branch and ordinary staging with an initially clean index. An unexpected branch or HEAD change, a detached HEAD, or an unfinished merge, rebase, cherry-pick, or revert requires resolving ownership and authority before committing. Preserve existing changes while resolving it. [Git status](https://git-scm.com/docs/git-status) · [Git diff](https://git-scm.com/docs/git-diff).
+- Identify exact file paths owned by the current unit, including both ends of a rename or move. Every change at those paths must belong to the verified unit before using whole-file staging or a path-limited commit. Inspect both index and working-tree versions for overlapping edits. Keep pre-existing or concurrently changed content out of automatic commits unless the user explicitly includes it and the resulting slice can be verified. If ownership or separation is uncertain, defer that commit and continue independent work.
+
+## Select the commit contents
+
+| State | Procedure |
+| --- | --- |
+| The index is empty or holds only entries you staged for this unit | Stage the unit's exact file paths. Use `git --literal-pathspecs add -A -- <paths>` when tracking new files, modifications, or deletions. Inspect the full `git diff --cached` and `git status`, and check for worktree changes since verification. Commit the index with `git commit -m <message>` only when it contains the verified unit and nothing else. |
+| Unrelated user changes are staged and all owned paths are already tracked and disjoint | Consider `git --literal-pathspecs commit --only -m <message> -- <paths>`. Review the full working-tree changes for those paths relative to HEAD first, for example with `git --literal-pathspecs diff HEAD -- <paths>`. Check the command's selection with its documented `--dry-run` form and preserve the unrelated staging. Path-limited commit uses the named paths' working-tree contents, so those full path contents must be owned and verified. |
+| Unrelated user changes are staged and the unit has new untracked files, or owned changes overlap user edits | Keep the existing index and working tree. Defer the affected checkpoint if it cannot be recorded with the exact verified contents. Continue independent work that fits the authorized scope. |
+
+Use file lists from your reviewed diff, including new files where applicable. Avoid repo-wide staging, force-adding ignored files, empty progress commits, and history edits. Keep secrets, local settings, and incidental output out of the commit. Recheck branch, staged scope, and changes immediately before committing. If a concurrent writer may affect the intended commit, reconcile state or defer until the scope is stable. [Git add](https://git-scm.com/docs/git-add) · [Literal pathspecs](https://git-scm.com/docs/git) · [Git commit and path selection](https://git-scm.com/docs/git-commit).
+
+## Verify the commit or recover
+
+- Let required Git hooks run under the project's permissions. If a hook fails, changes files, or needs input, inspect HEAD, the index, and the working tree. Fix a recoverable in-scope failure and revalidate affected content before retrying. Leave the pending checkpoint visible if the project needs user input, a permission, or a missing prerequisite. Preserve hook and signing settings.
+- After a successful commit, verify the new hash and actual committed diff, and confirm user staging and working-tree changes still match the expected state. If a hook or concurrent change produced a different tree than the verified one, inspect and repeat applicable checks. Report unexpected committed paths or changes and suspend further dependent commits until resolved. Any history rewrite requires separate permission. [Git show](https://git-scm.com/docs/git-show) · [Git hooks](https://git-scm.com/docs/githooks).
+- After interruption or uncertain command outcome, check the current branch, HEAD and recent commit contents, index, and worktree before acting. A commit can have succeeded even if its command output was lost. Reconcile hashes and actual diffs against the plan and previous evidence. If only staging happened, review the staged changes and complete the eligible commit when scope and checks still hold. Use the actual state so resuming does not duplicate a checkpoint.
